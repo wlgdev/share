@@ -16,11 +16,11 @@ jobs:
       - uses: wlgdev/deploy/.github/actions/deploy@main
         with:
           pat: ${{ secrets.DEPLOY_TRIGGER_PAT }}
-          target: "share:seafile:80"
+          target: "share:memos:5230"
           is_dev: "false"
           # Keep these coordinates aligned with docker-compose.yml.
-          service_image_name: seafileltd/seafile-mc
-          service_image_tag: "14.0-latest"
+          service_image_name: neosmemo/memos
+          service_image_tag: "26.11.3"
           env: |
             DEFAULT_DOMAIN=${{ vars.DEFAULT_DOMAIN }}
             JWT_PRIVATE_KEY=${{ secrets.JWT_PRIVATE_KEY }}
