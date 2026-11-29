@@ -1,0 +1,39 @@
+/* Notion-inspired grid and Linear-inspired row styling for memo tables. */
+.mbe-root :is(.mbe-table, .mbe-view-html) table {
+  --mbe-border: light-dark(#e5e5e8, #34353a);
+  --mbe-radius: 6px;
+  --mbe-table-header-bg: light-dark(#f7f7f8, #24252a);
+  --memo-table-header-text: light-dark(#51525b, #c0c1c9);
+  --memo-table-row-hover: light-dark(#f9f9fb, #27282e);
+
+  border-color: var(--mbe-border);
+  border-radius: var(--mbe-radius);
+  font-size: 0.875em;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.mbe-root :is(.mbe-table, .mbe-view-html) :is(th, td) {
+  padding: 0.45em 0.8em;
+  vertical-align: top;
+}
+
+.mbe-root :is(.mbe-table, .mbe-view-html) :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--mbe-border);
+}
+
+.mbe-root :is(.mbe-table, .mbe-view-html) th {
+  background: var(--mbe-table-header-bg);
+  color: var(--memo-table-header-text);
+  font-weight: 600;
+}
+
+.mbe-root :is(.mbe-table, .mbe-view-html) :is(thead + tbody, thead + tfoot) > tr:first-child > :is(th, td) {
+  border-block-start: 1px solid var(--mbe-border);
+}
+
+@media (hover: hover) {
+  .mbe-root.mbe-readonly :is(.mbe-table, .mbe-view-html) tr:hover > td {
+    background: var(--memo-table-row-hover);
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "instanceSettings": [
+    {
+      "name": "instance/settings/GENERAL",
+      "generalSetting": {
+        "additionalStyle": "${file:/etc/memos/config/tables.css}"
+      }
+    }
+  ],
+  "lifecycle": [
+    {
+      "resource": "instance/settings/GENERAL",
+      "ignoreChanges": [
+        "generalSetting.customProfile",
+        "generalSetting.disallowUserRegistration",
+        "generalSetting.disallowPasswordAuth",
+        "generalSetting.disallowChangeUsername",
+        "generalSetting.disallowChangeNickname",
+        "generalSetting.weekStartDayOffset",
+        "generalSetting.additionalScript"
+      ]
+    }
+  ]
+}
